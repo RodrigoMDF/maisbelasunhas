@@ -1,1 +1,183 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>Espaço Mais Belas Unhas | Duque de Caxias (prévia)</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff5f6;--card:#fff;--tx:#3a1320;--mut:#80566a;--ln:#f6d3da;--rosa:#ee6f80;--forte:#b02a55}
+@media(prefers-color-scheme:dark){:root{--bg:#1c0b12;--card:#2a121b;--tx:#ffeef1;--mut:#cfa3b0;--ln:#4a2533;--forte:#ff8fa3}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font:400 16px/1.55 Outfit,Arial,sans-serif;overflow-x:hidden;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+h1,h2{font-family:"Dancing Script",cursive;line-height:1.05}
+h2{font-size:42px;color:var(--forte)}
+.sub{color:var(--mut);margin-bottom:18px}
+.demo{background:#ffd84d;color:#111;text-align:center;font-size:13px;padding:calc(5px + env(safe-area-inset-top)) 10px 5px}
+.hero{background:radial-gradient(circle at 50% 55%,#ffa9b5,#ee6f80 60%,#c94463);color:#fff;text-align:center;padding:28px 16px 30px;border-radius:0 0 44px 44px}
+h1{font-size:clamp(52px,16vw,96px);text-shadow:0 4px 18px #7a1c3a88}
+.hero p{font-weight:600}
+canvas{width:100%;max-width:420px;height:330px;display:block;margin:auto;touch-action:pan-y;cursor:grab}
+.cores{display:flex;justify-content:center;gap:12px;margin:6px 0 20px}
+.cor{width:42px;height:42px;border-radius:50%;border:3px solid #fff8;cursor:pointer}
+.cor[aria-pressed=true]{border-color:#fff;outline:3px solid #7a1c3a}
+.btn{display:inline-block;border:0;border-radius:99px;padding:15px 26px;font:800 16px Outfit,sans-serif;background:var(--rosa);color:#2b0914;text-decoration:none;text-align:center;cursor:pointer}
+.hero .btn{background:#fff;color:#a3244c}
+section{max-width:720px;margin:auto;padding:46px 18px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.stats div{background:var(--card);border:1px solid var(--ln);border-radius:22px;padding:16px 6px;font-size:13px;color:var(--mut)}
+.stats b{display:block;font-size:25px;color:var(--forte)}
+.fotos{display:grid;grid-template-columns:1fr 1fr;gap:10px;perspective:800px}
+.fotos figure{aspect-ratio:3/4;border-radius:24px;overflow:hidden;background:linear-gradient(150deg,#ffc2cb,#c94463);transition:transform .2s}
+.fotos figure:nth-child(even){margin-top:28px;margin-bottom:-28px}
+.fotos img{width:100%;height:100%;object-fit:cover}
+.box{background:var(--card);border:1px solid var(--ln);border-radius:30px;padding:20px}
+.box h3{font-size:16px;margin:18px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--ln);background:var(--bg);color:var(--tx);border-radius:99px;padding:10px 15px;font:600 14px Outfit,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--rosa);border-color:var(--rosa);color:#2b0914}
+#nome{width:100%;margin:20px 0 12px;padding:15px;border-radius:16px;border:1.5px solid var(--ln);background:var(--bg);color:var(--tx);font:16px Outfit,sans-serif}
+#resumo{font-size:14px;color:var(--mut);margin-bottom:12px}
+.box .btn{width:100%}
+iframe{width:100%;height:260px;border:0;border-radius:26px;margin-bottom:14px}
+a.link{color:var(--forte);font-weight:800}
+.barra{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9;display:flex;gap:8px;max-width:520px;margin:auto;background:var(--card);border:1px solid var(--ln);border-radius:99px;padding:7px;box-shadow:0 8px 28px #0004}
+.barra .btn{flex:1}
+.barra .zap{background:#11804a;color:#fff}
+</style>
+</head>
+<body>
+<div class="demo">Prévia demonstrativa da RD Digital. Não é o site oficial.</div>
+<header class="hero">
+  <p>Espaço</p>
+  <h1>+ Belas Unhas</h1>
+  <p>Gire o frasco e escolha sua cor</p>
+  <canvas id="frasco" aria-label="Frasco de esmalte em 3D"></canvas>
+  <div class="cores" id="cores"></div>
+  <a class="btn" href="#agendar">Quero essa cor</a>
+</header>
+
+<section class="stats">
+  <div><b>4,9 ★</b>176 avaliações no Google</div>
+  <div><b>8,4 mil</b>seguidores no Instagram</div>
+  <div><b>Clima</b>espaço climatizado</div>
+</section>
+
+<section>
+  <h2>Inspire-se</h2><p class="sub">Fotos demonstrativas.</p>
+  <div class="fotos" id="fotos"></div>
+</section>
+
+<section id="agendar" style="padding-top:74px">
+  <h2>Seu momento</h2><p class="sub">Monte o pedido e confirme pelo WhatsApp.</p>
+  <div class="box">
+    <div class="chips" id="abas"></div>
+    <h3>Serviços</h3><div class="chips" id="serv"></div>
+    <h3>Profissional</h3><div class="chips" id="pro"></div>
+    <h3>Dia</h3><div class="chips" id="dias"></div>
+    <h3>Horário</h3><div class="chips" id="horas"></div>
+    <input id="nome" placeholder="Seu nome" aria-label="Seu nome">
+    <p id="resumo" aria-live="polite"></p>
+    <button class="btn" id="ok">Pedir horário no WhatsApp</button>
+  </div>
+</section>
+
+<section>
+  <h2>Venha nos ver</h2>
+  <p class="sub">R. Major Correia de Melo, 551, 25 de Agosto, Duque de Caxias.<br>Segunda 9h–18h · Terça a sexta 9h–19h · Sábado 9h–17h</p>
+  <iframe title="Mapa" loading="lazy" src="https://maps.google.com/maps?q=Espa%C3%A7o%20Mais%20Belas%20Unhas%20Duque%20de%20Caxias&output=embed"></iframe>
+  <a class="link" href="https://instagram.com/espacomaisbelasunhas" target="_blank" rel="noopener">@espacomaisbelasunhas</a>
+</section>
+
+<div class="barra">
+  <a class="btn zap" href="https://wa.me/5521988590738" target="_blank" rel="noopener">WhatsApp</a>
+  <a class="btn" href="#agendar">Agendar</a>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const cores=[["Rosa pink","#d81b74"],["Vermelho","#c3122f"],["Chocolate","#7a3328"],["Cinza claro","#cfcfd6"],["Nude","#e8b4a6"]];
+const menu={
+"Unhas":["Acrigel","Alongamento em acrigel","Molde F1","Postiça realista","Fibra","Nail design","Pé e mão","Spa dos pés","Plástica dos pés"],
+"Cílios":["Volume russo","Fio a fio","Alongamento de cílios","Manutenção"],
+"Sobrancelhas":["Henna","Design","Micropigmentação"],
+"Estética":["Limpeza de pele","Hidratação","Peeling","Massagem relaxante"],
+"Cabelo e mais":["Cabeleireiro","Podologia"]};
+const sel=new Set();let aba="Unhas",pro="Sem preferência",cor=0,dia,hora,liquido;
+
+const agora=new Date(new Date().toLocaleString("en-US",{timeZone:"America/Sao_Paulo"}));
+const fim=d=>[0,18,19,19,19,19,17][d.getDay()];
+const horas=d=>{const l=[];for(let h=9;h<fim(d);h++)if(d.toDateString()!==agora.toDateString()||h>agora.getHours())l.push(h+":00");return l};
+const dias=[];
+for(let i=0;dias.length<6;i++){const d=new Date(agora);d.setDate(d.getDate()+i);if(horas(d).length)dias.push(d)}
+const curto=d=>d.toLocaleDateString("pt-BR",{weekday:"short",day:"2-digit",month:"2-digit"});
+
+function chips(id,itens,ativo,acao){
+  $(id).replaceChildren(...itens.map(v=>{
+    const b=document.createElement("button");b.className="chip";b.textContent=v instanceof Date?curto(v):v;
+    b.setAttribute("aria-pressed",ativo(v));b.onclick=()=>{acao(v);tela()};return b}));
+}
+function tela(){
+  chips("abas",Object.keys(menu),v=>v===aba,v=>aba=v);
+  chips("serv",menu[aba],v=>sel.has(v),v=>sel.has(v)?sel.delete(v):sel.add(v));
+  chips("pro",["Sem preferência","Dani","Bea","Mayara","Nanda"],v=>v===pro,v=>pro=v);
+  chips("dias",dias,v=>v===dia,v=>{dia=v;hora=null});
+  if(dia)chips("horas",horas(dia),v=>v===hora,v=>hora=v);
+  else $("horas").textContent="Escolha um dia primeiro.";
+  $("resumo").textContent=(sel.size?[...sel].join(", "):"Nenhum serviço escolhido")+" · cor "+cores[cor][0];
+}
+cores.forEach(([n,h],i)=>{
+  const b=document.createElement("button");b.className="cor";b.style.background=h;b.setAttribute("aria-label",n);b.setAttribute("aria-pressed",i===0);
+  b.onclick=()=>{cor=i;[...$("cores").children].forEach((c,j)=>c.setAttribute("aria-pressed",j===i));if(liquido)liquido.color.set(h);tela()};
+  $("cores").append(b);
+});
+$("ok").onclick=()=>{
+  if(!sel.size||!dia||!hora){$("resumo").textContent="Escolha serviço, dia e horário.";return}
+  const m=`Olá! Sou ${$("nome").value||"cliente do site"}. Quero ${[...sel].join(" + ")} em ${dia.toLocaleDateString("pt-BR")} às ${hora}. Profissional: ${pro}. Cor de inspiração: ${cores[cor][0]}.`;
+  window.open("https://wa.me/5521988590738?text="+encodeURIComponent(m),"_blank");
+};
+tela();
+
+[939836,939835,11012159,16363470].forEach((id,i)=>{
+  const f=document.createElement("figure"),img=new Image();
+  img.alt="Foto demonstrativa de unhas";
+  img.onerror=()=>{img.onerror=()=>img.remove();img.src=`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=600`};
+  img.src=`foto${i+1}.jpg`;
+  f.append(img);$("fotos").append(f);
+  f.onpointermove=e=>{const r=f.getBoundingClientRect();f.style.transform=`rotateY(${((e.clientX-r.left)/r.width-.5)*16}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*16}deg)`};
+  f.onpointerleave=()=>f.style.transform="";
+});
+
+if(window.THREE)try{
+  const c=$("frasco"),r=new THREE.WebGLRenderer({canvas:c,alpha:true,antialias:true});
+  const cena=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.1,100);cam.position.set(0,1,11);
+  cena.add(new THREE.HemisphereLight(0xffffff,0x7a1c3a,.9));
+  const luz=new THREE.DirectionalLight(0xffffff,.8);luz.position.set(4,5,6);cena.add(luz);
+  const g=new THREE.Group();cena.add(g);
+  const perfil=p=>new THREE.LatheGeometry(p.map(([x,y])=>new THREE.Vector2(x,y)),48);
+  const peca=(geo,op,y=0)=>{const m=new THREE.Mesh(geo,new THREE.MeshPhongMaterial(op));m.position.y=y;g.add(m);return m.material};
+  liquido=peca(perfil([[0,-2],[1.2,-1.95],[1.35,-1.6],[1.3,0],[.9,.4],[0,.45]]),{color:cores[cor][1],shininess:110});
+  peca(perfil([[0,-2.25],[1.4,-2.2],[1.6,-1.7],[1.55,.1],[1,.65],[.55,.75],[.55,1]]),{color:0xffffff,transparent:true,opacity:.28,shininess:200,depthWrite:false,side:THREE.DoubleSide});
+  peca(new THREE.CylinderGeometry(.62,.62,.3,40),{color:0xf3d9a4,shininess:120},1.1);
+  peca(new THREE.CylinderGeometry(.42,.66,2.1,40),{color:0x3a1320,shininess:90},2.3);
+  let vel=.008,x0=null;
+  c.onpointerdown=e=>x0=e.clientX;
+  c.onpointermove=e=>{if(x0!==null){g.rotation.y+=(e.clientX-x0)*.012;x0=e.clientX}};
+  c.onpointerup=c.onpointercancel=c.onpointerleave=()=>x0=null;
+  const medir=()=>{r.setPixelRatio(Math.min(devicePixelRatio,2));r.setSize(c.clientWidth,c.clientHeight,false);cam.aspect=c.clientWidth/c.clientHeight;cam.updateProjectionMatrix()};
+  addEventListener("resize",medir);medir();
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)vel=0;
+  g.rotation.z=-.12;
+  (function anima(t=0){
+    g.rotation.y+=vel;g.position.y=vel?Math.sin(t/700)*.12:0;
+    r.render(cena,cam);requestAnimationFrame(anima);
+  })();
+}catch(e){}
+</script>
+</body>
+</html>
