@@ -181,3 +181,35 @@ if(window.THREE)try{
 </script>
 </body>
 </html>
+<style>
+.barra .zap{background:var(--card);color:var(--forte);border:2px solid var(--rosa)}
+.btn,.chip,.cor{position:relative;overflow:hidden;user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .1s,box-shadow .1s,filter .1s}
+.btn{box-shadow:0 5px 0 #a8334f}
+.chip{box-shadow:0 3px 0 var(--ln)}
+.btn.aperta,.chip.aperta,.cor.aperta{transform:translateY(4px) scale(.95);box-shadow:0 0 0 #a8334f;filter:brightness(.92)}
+.onda{position:absolute;border-radius:50%;background:#fff9;pointer-events:none;animation:onda .5s ease-out forwards}
+@keyframes onda{from{transform:scale(0)}to{transform:scale(1);opacity:0}}
+</style>
+<script>
+(()=>{
+const alvo=".btn,.chip,.cor";
+addEventListener("pointerdown",e=>{
+  const b=e.target.closest(alvo);if(!b)return;
+  b.classList.add("aperta");
+  const r=b.getBoundingClientRect(),t=Math.max(r.width,r.height)*2,o=document.createElement("span");
+  o.className="onda";
+  o.style.cssText=`width:${t}px;height:${t}px;left:${e.clientX-r.left-t/2}px;top:${e.clientY-r.top-t/2}px`;
+  b.append(o);setTimeout(()=>o.remove(),500);
+});
+const soltar=()=>document.querySelectorAll(".aperta").forEach(b=>b.classList.remove("aperta"));
+addEventListener("pointerup",soltar);
+addEventListener("pointercancel",soltar);
+addEventListener("click",e=>{
+  const b=e.target.closest(alvo);if(!b)return;
+  const pai=b.parentElement,i=[...pai.children].indexOf(b);
+  navigator.vibrate?.(15);
+  setTimeout(()=>(b.isConnected?b:pai.children[i])?.animate(
+    [{transform:"scale(.9)"},{transform:"scale(1.08)"},{transform:"scale(1)"}],300));
+},true);
+})();
+</script>
